@@ -6,7 +6,7 @@ import java.time.LocalDate;
 public class Main {
     public static void main(String[] args) {
         defineLeapYearOrNot(2026);
-        defineApplicationVersionForUser(0, LocalDate.now().getYear());
+        defineApplicationVersionForUser(0, 2026);
         System.out.println("Потребуется дней: " + getDeliveryDays(95));
     }
 
@@ -21,11 +21,12 @@ public class Main {
 
     public static void defineApplicationVersionForUser(int clientOS, int clientDeviceYear) {
         System.out.println("2задание - Вывести в консоль сообщение, какую версию приложения (обычную или облегченную) и для какой ОС (Android или iOS) установить пользователю");
-        if (clientDeviceYear < 2015 && clientOS == 0) {
-            System.out.println("Установите облегченную версию приложения для iOS по ссылке");
-        } else if (clientDeviceYear >= 2015 && clientOS == 0) {
+        int currentYear = LocalDate.now().getYear();;
+        if (clientDeviceYear > currentYear && clientOS == 0) {
+            System.out.println("Установите  облегченную версию приложения для iOS по ссылке");
+        } else if (clientDeviceYear <= currentYear && clientOS == 0) {
             System.out.println("Установите версию приложения для iOS по ссылке");
-        } else if (clientDeviceYear < 2015 && clientOS == 1) {
+        } else if (clientDeviceYear > currentYear && clientOS == 1) {
             System.out.println("Установите облегченную версию приложения для Android по ссылке");
         } else {
             System.out.println("Установите версию приложения для Android по ссылке");
@@ -40,7 +41,7 @@ public class Main {
 
         if (deliveryDistance >= 60 && deliveryDistance <= 100) {
             (deliveryDays) += 2;
-        } else if (deliveryDistance >= 20 && deliveryDistance <= 60) {
+        } else if (deliveryDistance >= 20 && deliveryDistance < 60) {
             (deliveryDays) += 1;
         }
         return deliveryDays;
