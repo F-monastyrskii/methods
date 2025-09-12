@@ -21,10 +21,10 @@ public class Main {
 
     public static void defineApplicationVersionForUser(int clientOS, int clientDeviceYear) {
         System.out.println("2задание - Вывести в консоль сообщение, какую версию приложения (обычную или облегченную) и для какой ОС (Android или iOS) установить пользователю");
-        int currentYear = LocalDate.now().getYear();;
+        int currentYear = LocalDate.now().getYear();
         if (clientDeviceYear < currentYear && clientOS == 0) {
             System.out.println("Установите  облегченную версию приложения для iOS по ссылке");
-        } else if (clientDeviceYear <= currentYear && clientOS == 0) {
+        } else if (clientDeviceYear >= currentYear && clientOS == 0) {
             System.out.println("Установите версию приложения для iOS по ссылке");
         } else if (clientDeviceYear < currentYear && clientOS == 1) {
             System.out.println("Установите облегченную версию приложения для Android по ссылке");
@@ -36,8 +36,7 @@ public class Main {
     public static int getDeliveryDays(int deliveryDistance) {
         System.out.println("3задание - Написать метод, который на вход принимает дистанцию и возвращает итоговое количество дней доставки");
         int deliveryDays = 1;
-        if (deliveryDistance > 100)
-            return 0;
+        if (deliveryDistance > 100) return 0;
 
         if (deliveryDistance >= 60 && deliveryDistance <= 100) {
             (deliveryDays) += 2;
